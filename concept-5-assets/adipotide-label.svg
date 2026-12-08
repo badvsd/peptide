@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="58.4mm" height="29mm" viewBox="0 0 58.4 29" role="img" aria-labelledby="title desc">
+  <title id="title">Adipotide 5 мг — этикетка</title>
+  <desc id="desc">Этикетка 52,4 × 23 мм; вылет 3 мм с каждой стороны. Красный контур непечатный. Проект — не в тираж.</desc>
+  <g id="ART"><rect width="58.4" height="29" fill="#0B0B0C"/></g>
+  <g id="FOIL" fill="#DFBA56" font-family="Arial, sans-serif">
+    <g transform="translate(11 14)" fill="none" stroke="#DFBA56" stroke-width=".3"><path d="m0-5 4.3 2.5v5L0 5l-4.3-2.5v-5Z"/><path d="M-1.6 3V-3H.5Q2.6-3 2.6-1T.5 1h-1.2" stroke-width=".45"/></g>
+    <text x="20" y="9.5" font-size="2.4">PepStore.lab</text>
+    <text x="20" y="16" font-size="3.7">Adipotide</text>
+    <text x="20" y="21.2" font-size="2.3" letter-spacing=".5">5 MG</text>
+    <path d="M17 7v15" stroke="#DFBA56" stroke-width=".15"/>
+  </g>
+  <g id="CUT" fill="none" stroke="#e43a3a" stroke-width=".2"><rect x="3" y="3" width="52.4" height="23"/></g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="520" viewBox="0 0 600 520" role="img" aria-labelledby="title desc">
+  <title id="title">Adipotide 5 мг — упаковка Signature P</title>
+  <desc id="desc">Схематический проект: цельная чёрная коробка без окна и флакон с золотой этикеткой. Не фотография и не файл для печати.</desc>
+  <defs>
+    <linearGradient id="side" x1="0" x2="1"><stop stop-color="#151617"/><stop offset="1" stop-color="#262729"/></linearGradient>
+    <linearGradient id="glass"><stop stop-color="#bac4b7" stop-opacity=".6"/><stop offset=".35" stop-color="#f8fbf5" stop-opacity=".85"/><stop offset=".7" stop-color="#dce2d6" stop-opacity=".7"/><stop offset="1" stop-color="#879080" stop-opacity=".7"/></linearGradient>
+    <linearGradient id="cap"><stop stop-color="#606360"/><stop offset=".4" stop-color="#c0c5bd"/><stop offset="1" stop-color="#61665e"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#112114" stop-opacity=".24"/><stop offset="1" stop-color="#112114" stop-opacity="0"/></radialGradient>
+    <g id="mark" fill="none" stroke="#DFBA56" stroke-width="2.6"><path d="m0-28 24 14v28L0 28l-24-14v-28Z"/><path d="M-9 16v-32H3q12 0 12 11T3 6h-8" stroke-width="3"/></g>
+  </defs>
+  <ellipse cx="303" cy="428" rx="226" ry="35" fill="url(#shadow)"/>
+  <path d="m157 115 115-26 65 29-115 29Z" fill="#353632"/>
+  <path d="m157 115 115-26v278l-115 29Z" fill="#0B0B0C"/>
+  <path d="m272 89 65 29v278l-65-29Z" fill="url(#side)"/>
+  <path d="m157 115 115-26v278l-115 29Z" fill="none" stroke="#414438" stroke-width=".7"/>
+  <g transform="matrix(1,-.23,0,1,214,195)">
+    <use href="#mark"/>
+    <text y="48" text-anchor="middle" fill="#DFBA56" font-family="Arial,sans-serif" font-size="10" letter-spacing=".4">PepStore.lab</text>
+    <text y="101" text-anchor="middle" fill="#DFBA56" font-family="Arial,sans-serif" font-size="15">Adipotide</text>
+    <text y="125" text-anchor="middle" fill="#DFBA56" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">5 MG</text>
+    <path d="M-26 143h52" stroke="#DFBA56" stroke-width=".6"/>
+  </g>
+  <text transform="translate(303 248) rotate(90)" text-anchor="middle" fill="#DFBA56" font-family="Arial,sans-serif" font-size="9" letter-spacing="2.5">PEPSTORE.LAB</text>
+  <g transform="translate(350 220)">
+    <path d="M14 38h68v13q0 11 9 17l7 5v103q0 20-20 20H18q-20 0-20-20V73l7-5q9-6 9-17Z" fill="url(#glass)" stroke="#9da996" stroke-width="1"/>
+    <path d="M4 124h88v52q0 13-14 13H18q-14 0-14-13Z" fill="#e9ede3" fill-opacity=".9"/>
+    <rect x="5" y="96" width="86" height="74" rx="2" fill="#0B0B0C"/>
+    <use href="#mark" transform="translate(48 117) scale(.35)"/>
+    <text x="48" y="139" text-anchor="middle" fill="#DFBA56" font-family="Arial,sans-serif" font-size="8">PepStore.lab</text>
+    <text x="48" y="152" text-anchor="middle" fill="#DFBA56" font-family="Arial,sans-serif" font-size="10">Adipotide</text>
+    <text x="48" y="163" text-anchor="middle" fill="#DFBA56" font-family="Arial,sans-serif" font-size="7" letter-spacing="1">5 MG</text>
+    <rect x="6" y="19" width="84" height="27" rx="4" fill="url(#cap)" stroke="#848c7c" stroke-width=".8"/>
+    <ellipse cx="48" cy="20" rx="42" ry="8" fill="#212720"/>
+    <ellipse cx="48" cy="18" rx="33" ry="6" fill="#DFBA56"/>
+    <path d="M11 56v28M87 74v15" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

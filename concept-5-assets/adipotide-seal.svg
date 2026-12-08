@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26mm" height="16mm" viewBox="0 0 26 16" role="img" aria-labelledby="title desc">
+  <title id="title">PepStore.lab — пломба</title>
+  <desc id="desc">Пломба 20 × 10 мм; вылет 3 мм с каждой стороны. Красный контур непечатный. Проект — не в тираж.</desc>
+  <g id="ART"><rect width="26" height="16" fill="#0B0B0C"/></g>
+  <g id="FOIL" fill="#DFBA56" font-family="Arial, sans-serif">
+    <g transform="translate(7 8)" fill="none" stroke="#DFBA56" stroke-width=".24"><path d="m0-2.9 2.5 1.45v2.9L0 2.9l-2.5-1.45v-2.9Z"/><path d="M-.9 1.7v-3.4H.3q1.2 0 1.2 1.1T.3.5h-.7" stroke-width=".3"/></g>
+    <text x="16" y="8.8" text-anchor="middle" font-size="1.9">PepStore.lab</text>
+  </g>
+  <g id="CUT" fill="none" stroke="#e43a3a" stroke-width=".2"><rect x="3" y="3" width="20" height="10"/></g>
+</svg>

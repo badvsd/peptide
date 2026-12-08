@@ -1,0 +1,14 @@
+{
+  "scope": "PepStore.lab concept 5, main direction and 10 alternatives",
+  "environment": "Chromium via Playwright MCP; local file URL",
+  "browser_checks": {"passed": 100, "failed": 0, "page_or_console_errors": 0, "failed_requests": 0},
+  "catalog": {"products": 81, "categories": 13, "out_of_stock": 81, "in_stock": 0, "fields_checked_against_source": ["id", "price", "stock", "image"], "data_source": "js/data.js", "missing_editorial_summaries": 0},
+  "responsive": {"variants": 11, "widths_css_pixels": [320, 390, 768, 1440], "combinations_checked": 44, "horizontal_overflow_cases": 0, "clipped_tested_components": 0},
+  "interactions_checked": ["search with hyphens and spaces", "Russian aliases", "all 13 categories", "price ascending", "price descending", "name order", "in-stock empty state", "filter reset", "product dialog", "volume price uncertainty", "Tesofensine missing volume", "Escape and returned focus", "empty cart", "theme change preserves filters", "packaging keyboard tabs", "mobile menu", "mobile categories", "search shortcut", "all 11 numbered entry files"],
+  "images_loaded": 86,
+  "previews": {"variant_desktop_jpg": 11, "variant_mobile_jpg": 11, "packaging_png": 1, "gallery_jpg": 2, "total": 25},
+  "packaging_xml": {"files": 3, "parse_errors": 0, "box_cut_outer_contours": 1, "internal_window": false, "editable_text": true},
+  "gallery_regression": {"thumbnail_aspect_ratio_expected": 1.44, "measured_after_fix": {"width": 397, "height": 275}, "passed": true},
+  "independent_review": {"verdict": "Approve", "confirmed_findings": 0, "scope": "new catalogue, numbered entries, gallery, editorial copy, assets and packaging", "method": "read-only source review, local target checks and node --check", "browser_results_repeated_by_reviewer": false},
+  "limits": ["Other browser engines were not tested", "Physical printing and fit were not tested", "Descriptions are editorial drafts and require product-documentation approval", "Local cart cannot create or pay for orders", "No site-wide performance claim is made"]
+}

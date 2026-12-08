@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Концепция каталога PepStore.lab: 11 оформлений, собственные фото и фирменная упаковка.">
+  <title>PepStore.lab — каталог, концепция 5</title>
+  <link rel="icon" href="concept-5-assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="concept-5-assets/catalog.css">
+  <script src="js/data.js" defer></script>
+  <script src="concept-5-assets/catalog-copy.js" defer></script>
+  <script src="concept-5-assets/catalog.js" defer></script>
+</head>
+<body data-v="0" data-default-variant="0">
+  <a class="skip-link" href="#catalog">Перейти к каталогу</a>
+  <div class="preview-bar">
+    <div class="container preview-inner">
+      <a href="concept-5-variants.html" class="preview-home">Все варианты</a>
+      <span>Концепция 5</span>
+      <label class="variant-control">Оформление <select id="variant" aria-label="Выбрать оформление"></select></label>
+      <a href="#pack" class="preview-pack">Упаковка</a>
+    </div>
+  </div>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="PepStore.lab — в начало">
+        <img src="concept-5-assets/brand-mark.svg" width="36" height="38" alt="">
+        <span>PepStore<span class="brand-light">.lab</span></span>
+      </a>
+      <nav id="primaryNav" class="nav-links" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a><a href="#pack">Упаковка</a><a href="#aboutPreview">О проекте</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="searchShortcut" aria-label="Поиск по каталогу"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+        <button class="cart-button" id="cartOpen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span class="cart-word">Корзина</span><span id="cartCount" class="cart-count">0</span></button>
+        <button class="icon-button menu-button" id="menuOpen" aria-controls="primaryNav" aria-expanded="false" aria-label="Открыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero container" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow" id="heroEyebrow">Каталог PepStore.lab</p>
+        <h1 id="heroTitle">Внимание к деталям.<br>Ясность в выборе.</h1>
+        <p class="hero-description" id="heroSub">Пептиды, косметические компоненты и исследовательские соединения. Всё важное о каждой позиции — в одном каталоге.</p>
+        <a class="button primary" href="#catalog">Перейти в каталог <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <div class="hero-meta"><span id="productCount">81 позиция</span><span>Собственные фотографии</span></div>
+      </div>
+      <div class="hero-visual">
+        <span class="visual-caption">Signature P / Adipotide</span>
+        <img src="concept-5-assets/adipotide-presentation.svg" alt="Проект упаковки Adipotide 5 мг: чёрная коробка и флакон с золотой монограммой P" width="600" height="520" fetchpriority="high">
+        <a href="#pack" class="visual-link">Новая упаковка <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="catalog-section container" id="catalog" aria-labelledby="catalogHeading">
+      <div class="section-heading"><div><p class="eyebrow">Ассортимент</p><h2 id="catalogHeading">Каталог</h2></div><span class="catalog-caption">Название, фасовка, цена.<br>Остальное — в карточке.</span></div>
+      <div class="catalog-layout">
+        <aside class="sidebar" aria-label="Фильтры каталога">
+          <button class="category-toggle" id="categoryToggle" aria-controls="categoryPanel" aria-expanded="false">Категории <span id="activeCategory">Все товары</span><span aria-hidden="true">⌄</span></button>
+          <div id="categoryPanel" class="category-panel"><h3>Категории</h3><div id="categories" role="group" aria-label="Категории товаров"></div></div>
+          <div class="sidebar-note"><img src="concept-5-assets/brand-mark.svg" width="26" height="28" alt=""><p>Одна деталь<br>объединяет всё.</p><a href="#pack">Упаковка Signature P <span aria-hidden="true">↗</span></a></div>
+        </aside>
+        <div class="catalog-content">
+          <div class="catalog-tools">
+            <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="q" aria-label="Поиск товаров" placeholder="Название или компонент, например BPC-157" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
+            <div class="filter-row">
+              <label class="stock-toggle"><input type="checkbox" id="inStock"><span>Только в наличии</span></label>
+              <label class="sort-label"><span>Сортировка</span><select id="sort" aria-label="Сортировка"><option value="pop">По каталогу</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select></label>
+            </div>
+            <div class="results-row"><span id="results" role="status" aria-live="polite"></span><button class="text-button" id="clearFilters" hidden>Сбросить фильтры</button></div>
+          </div>
+          <div id="loadError" class="empty" hidden><h3>Данные каталога не загрузились</h3><p>Откройте HTML вместе с папками js, img и concept-5-assets.</p></div>
+          <div class="grid" id="grid"></div>
+          <div class="empty" id="empty" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><h3 id="emptyTitle">Ничего не найдено</h3><p id="emptyMessage">Попробуйте другое название или выберите другую категорию.</p><button class="button secondary" id="resetBtn">Сбросить фильтры</button></div>
+          <p class="catalog-note">Наличие и цены взяты из каталога PepStore.lab. Стоимость отдельных фасовок уточняется в карточке.</p>
+        </div>
+      </div>
+    </section>
+    <section class="gloss-section container" aria-labelledby="glossHeading"><details><summary id="glossHeading">Термины — простыми словами <span aria-hidden="true">+</span></summary><dl id="glossList"></dl><p>Звёздочка в описании означает, что здесь есть пояснение. Оно также доступно в карточке товара.</p></details></section>
+    <section class="pack-section" id="pack" aria-labelledby="packHeading">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Signature P</p><h2 id="packHeading">Единый характер.<br>До последней детали.</h2></div><p class="pack-intro">Глубокий чёрный и тёплое золото. Цельная коробка без окна. Здесь — проект Adipotide 5 мг с редактируемыми исходниками.</p></div>
+        <div class="pack-tabs" role="tablist" aria-label="Вид упаковки"><button id="tabPresentation" role="tab" aria-selected="true" aria-controls="packPresentation" tabindex="0" data-pack="presentation">Общий вид</button><button id="tabBox" role="tab" aria-selected="false" aria-controls="packBox" tabindex="-1" data-pack="box">Развёртка</button><button id="tabLabel" role="tab" aria-selected="false" aria-controls="packLabel" tabindex="-1" data-pack="label">Этикетка и пломба</button></div>
+        <div class="pack-layout">
+          <div class="pack-stage">
+            <div class="pack-panel presentation-panel" id="packPresentation" role="tabpanel" aria-labelledby="tabPresentation"><img src="concept-5-assets/adipotide-presentation.svg" width="600" height="520" alt="Схематическая визуализация коробки и флакона Adipotide 5 мг" loading="lazy"><span>Визуализация проекта</span></div>
+            <div class="pack-panel technical-panel" id="packBox" role="tabpanel" aria-labelledby="tabBox" hidden><img src="concept-5-assets/adipotide-box.svg" width="560" height="550" alt="Развёртка Adipotide: четыре панели по 20 мм, высота 46 мм; контур реза без внутреннего окна" loading="lazy"><div class="technical-key"><span><i class="cut-key"></i>Рез</span><span><i class="fold-key"></i>Сгиб</span><span>Все размеры в мм</span></div></div>
+            <div class="pack-panel label-panel" id="packLabel" role="tabpanel" aria-labelledby="tabLabel" hidden><figure><img src="concept-5-assets/adipotide-label.svg" width="584" height="290" alt="Этикетка Adipotide 5 мг, 52,4 на 23 мм, с вылетами по 3 мм" loading="lazy"><figcaption>Этикетка / 52,4 × 23 мм</figcaption></figure><figure><img src="concept-5-assets/adipotide-seal.svg" width="260" height="160" alt="Пломба PepStore.lab 20 на 10 мм, с вылетами по 3 мм" loading="lazy"><figcaption>Пломба / 20 × 10 мм</figcaption></figure></div>
+          </div>
+          <div class="pack-spec">
+            <p class="spec-kicker">Adipotide</p><h3>Чёрное золото.<br>Без окошка.</h3>
+            <dl class="spec-list"><div><dt>Коробка</dt><dd>20 × 20 × 46 мм</dd></div><div><dt>Развёртка</dt><dd>88 × 86 мм</dd></div><div><dt>Вылет</dt><dd>3 мм</dd></div><div><dt>Формат исходников</dt><dd>SVG, редактируемый текст</dd></div></dl>
+            <div class="palette"><span><i style="background:#0B0B0C"></i>Чёрный <small>#0B0B0C</small></span><span><i style="background:#DFBA56"></i>Золото <small>#DFBA56</small></span></div>
+            <div class="download-links"><a href="concept-5-assets/adipotide-box.svg" download>Скачать развёртку <span>SVG ↓</span></a><a href="concept-5-assets/adipotide-label.svg" download>Скачать этикетку <span>SVG ↓</span></a><a href="concept-5-assets/adipotide-seal.svg" download>Скачать пломбу <span>SVG ↓</span></a><a href="concept-5-assets/packaging-spec.md">Примечания к печати <span>↗</span></a></div>
+            <p class="draft-note">Проект — не в тираж. Материалы, посадку, цвет фольги и обязательную маркировку нужно согласовать перед печатью.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="about-section container" id="aboutPreview"><h2>Продумано для выбора</h2><div class="about-columns"><div><h3>Ближе к продукту</h3><p>Собственные фотографии, короткие описания и ясные фасовки. Термины объяснены прямо в карточке.</p></div><div><h3>Один каталог — 11 оформлений</h3><p>Поиск и фильтры сохраняются при смене оформления. Все варианты используют одни и те же товарные данные.</p></div><div><h3>Макет для просмотра</h3><p>Корзина работает локально. Оформление заявки в этом макете не отправляет заказ.</p></div></div></section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#top"><img src="concept-5-assets/brand-mark.svg" width="28" height="30" alt=""><span>PepStore<span class="brand-light">.lab</span></span></a><p>Концепция 5 / 2026</p><a href="concept-5-variants.html">Посмотреть все варианты <span aria-hidden="true">↗</span></a></div><p class="container disclaimer">Описания предназначены для знакомства с ассортиментом и согласования макета. Характеристики и назначение каждой позиции проверяют по её документации. Рекомендаций по применению здесь нет.</p></footer>
+  <dialog class="product-dialog" id="modal" aria-labelledby="mName">
+    <button class="close-button" id="mClose" aria-label="Закрыть карточку">×</button>
+    <div class="product-dialog-grid"><div class="modal-photo"><img id="mImg" alt="" width="500" height="500"></div><div class="modal-info"><p class="eyebrow" id="mCat"></p><h2 id="mName"></h2><span class="stock" id="mStock"></span><p id="mDesc" class="modal-description"></p><p class="field-label">Фасовка</p><div class="volume-options" id="mVols"></div><p id="mVolumeNote" class="small-note"></p><p id="mPrice" class="modal-price"></p><div class="modal-actions"><button class="button primary" id="mAdd">В корзину</button><button class="text-button" id="mClose2">Вернуться к каталогу</button></div><p id="mNote" class="term-note"></p></div></div>
+  </dialog>
+  <dialog class="cart-dialog" id="drawer" aria-labelledby="cartHeading"><div class="cart-heading"><h2 id="cartHeading">Корзина</h2><button class="close-button" id="cartClose" aria-label="Закрыть корзину">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="cart-total"><span>Итого</span><span id="cartTotal">0 ₽</span></div><button class="button primary" id="checkout">Оформить заявку</button><p class="small-note">Дизайн-превью: заявка не отправляется.</p></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <noscript><p class="container">Для поиска и переключения оформления включите JavaScript.</p></noscript>
+</body>
+</html>
