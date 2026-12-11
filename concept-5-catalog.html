@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Концепция каталога PepStore.lab: 11 оформлений, собственные фото и фирменная упаковка.">
+  <meta name="description" content="Концепция каталога PepStore.lab: основной вариант и 10 альтернативных оформлений, собственные фото и фирменная упаковка.">
   <title>PepStore.lab — каталог, концепция 5</title>
   <link rel="icon" href="concept-5-assets/brand-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="concept-5-assets/catalog.css">
@@ -105,7 +105,7 @@
     <button class="close-button" id="mClose" aria-label="Закрыть карточку">×</button>
     <div class="product-dialog-grid"><div class="modal-photo"><img id="mImg" alt="" width="500" height="500"></div><div class="modal-info"><p class="eyebrow" id="mCat"></p><h2 id="mName"></h2><span class="stock" id="mStock"></span><p id="mDesc" class="modal-description"></p><p class="field-label">Фасовка</p><div class="volume-options" id="mVols"></div><p id="mVolumeNote" class="small-note"></p><p id="mPrice" class="modal-price"></p><div class="modal-actions"><button class="button primary" id="mAdd">В корзину</button><button class="text-button" id="mClose2">Вернуться к каталогу</button></div><p id="mNote" class="term-note"></p></div></div>
   </dialog>
-  <dialog class="cart-dialog" id="drawer" aria-labelledby="cartHeading"><div class="cart-heading"><h2 id="cartHeading">Корзина</h2><button class="close-button" id="cartClose" aria-label="Закрыть корзину">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="cart-total"><span>Итого</span><span id="cartTotal">0 ₽</span></div><button class="button primary" id="checkout">Оформить заявку</button><p class="small-note">Дизайн-превью: заявка не отправляется.</p></div></dialog>
+  <dialog class="cart-dialog" id="drawer" aria-labelledby="cartHeading"><div class="cart-heading"><h2 id="cartHeading">Корзина</h2><button class="close-button" id="cartClose" aria-label="Закрыть корзину">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="cart-total"><span>Итого</span><span id="cartTotal">0 ₽</span></div><button class="button primary" id="checkout">Оформить заявку</button><p class="cart-status" id="cartStatus" role="status" aria-live="polite" hidden></p><p class="small-note">Дизайн-превью: заявка не отправляется.</p></div></dialog>
   <div class="toast" id="toast" role="status"></div>
   <noscript><p class="container">Для поиска и переключения оформления включите JavaScript.</p></noscript>
 </body>

@@ -199,6 +199,8 @@ body:has(dialog[open]){overflow:hidden}
 .quantity{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:13px}
 .quantity button{width:44px;height:44px;background:transparent;border:1px solid var(--line);border-radius:4px}
 .cart-bottom{padding:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:18px;flex-shrink:0}
+.cart-status{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:5px;background:var(--image-bg);color:var(--ink);font-size:12px;line-height:1.5}
+.cart-status[hidden]{display:none}
 .cart-total{display:flex;justify-content:space-between;font-size:17px;font-weight:600}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:100;background:var(--ink);color:var(--bg);padding:12px 22px;font-size:13px;box-shadow:0 4px 25px #0002;border-radius:6px;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .15s}
 .toast.visible{opacity:1}

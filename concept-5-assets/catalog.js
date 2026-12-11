@@ -47,9 +47,12 @@
     return [...filtered].sort(compares[state.sort] || compares.pop);
   }
   function renderCategories() {
+    const activeButton = document.activeElement?.closest('#categories [data-category]');
+    const restoreCategory = activeButton?.dataset.category;
     const categories = [{slug:'all', name:'Все товары'}, ...source.categories];
     $('#categories').innerHTML = categories.map(c => `<button class="category" data-category="${html(c.slug)}" aria-pressed="${state.category === c.slug}"><span>${html(c.slug === 'all' ? c.name : categoryName(c.slug))}</span><span>${c.slug === 'all' ? products.length : products.filter(p => p.category === c.slug).length}</span></button>`).join('');
     $('#activeCategory').textContent = state.category === 'all' ? 'Все товары' : categoryName(state.category);
+    if (restoreCategory) $(`#categories [data-category="${CSS.escape(restoreCategory)}"]`)?.focus();
   }
   function volumesHTML(product) {
     const shown = product.volumes.slice(0, 2);
@@ -127,6 +130,9 @@
     saveCart(); renderCart(); $('#modal').close(); toast('Добавлено в корзину');
   }
   function renderCart() {
+    const activeQuantity = document.activeElement?.closest('#cartItems [data-quantity]');
+    const restoreKey = activeQuantity?.dataset.key;
+    const restoreDirection = activeQuantity?.dataset.quantity;
     const total = cart.reduce((sum,item) => sum + products.find(p => p.id === item.id).price * item.qty, 0);
     $('#cartCount').textContent = cart.reduce((sum,item) => sum + item.qty, 0);
     $('#cartTotal').textContent = money(total);
@@ -134,7 +140,11 @@
     $('#cartItems').innerHTML = cart.length ? cart.map(item => {
       const product = products.find(p => p.id === item.id);
       return `<article class="cart-item"><img src="${html(product.image)}" alt="" width="52" height="64"><div><h3>${html(product.displayName)}</h3><small>${html(volumeText(item.volume))} / ${money(product.price)}</small><div class="quantity"><button data-quantity="-1" data-key="${html(item.key)}" aria-label="Уменьшить количество ${html(product.displayName)}">−</button><span>${item.qty}</span><button data-quantity="1" data-key="${html(item.key)}" aria-label="Увеличить количество ${html(product.displayName)}" ${item.qty >= 99 ? 'disabled' : ''}>+</button></div></div></article>`;
-    }).join('') : '<div class="cart-empty"><p>Корзина пока пуста</p><button class="button secondary" id="cartBrowse">Вернуться в каталог</button></div>';
+      }).join('') : '<div class="cart-empty"><p>Корзина пока пуста</p><button class="button secondary" id="cartBrowse">Вернуться в каталог</button></div>';
+    if (restoreKey) {
+      const replacement = $(`#cartItems [data-key="${CSS.escape(restoreKey)}"][data-quantity="${restoreDirection}"]`) || $('#cartItems [data-quantity]') || $('#cartClose');
+      replacement.focus();
+    }
   }
   function restoreCart() {
     try {
@@ -143,6 +153,13 @@
     } catch { cart = []; }
   }
   function toast(message) {
+    if ($('#drawer').open) {
+      $('#cartStatus').textContent = message;
+      $('#cartStatus').hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { $('#cartStatus').hidden = true; }, 2400);
+      return;
+    }
     $('#toast').textContent = message; $('#toast').classList.add('visible');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 2400);
   }
@@ -182,8 +199,9 @@
   });
   $('#mAdd').addEventListener('click', addToCart);
   $('#mClose').onclick = $('#mClose2').onclick = () => $('#modal').close();
-  $('#cartOpen').onclick = () => $('#drawer').showModal();
+  $('#cartOpen').onclick = () => { $('#toast').classList.remove('visible'); $('#drawer').showModal(); };
   $('#cartClose').onclick = () => $('#drawer').close();
+  $('#drawer').addEventListener('close', () => { clearTimeout(toastTimer); $('#cartStatus').hidden = true; });
   $('#cartItems').addEventListener('click', event => {
     if (event.target.closest('#cartBrowse')) { $('#drawer').close(); searchShortcut(); return; }
     const button = event.target.closest('[data-quantity]'); if (!button) return;
