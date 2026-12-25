@@ -107,7 +107,7 @@
     return (window.CATALOG ? window.CATALOG.products : []).find((p) => p.id === id) || null;
   };
   window.Shop.format = function (n) {
-    return new Intl.NumberFormat("ru-RU").format(n || 0) + " ₽";
+    return n === null || n === undefined ? "Цена уточняется" : new Intl.NumberFormat("ru-RU").format(n || 0) + " ₽";
   };
 
   /* Уведомления */

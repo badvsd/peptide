@@ -66,7 +66,7 @@
   /* Собрать текст заказа */
   window.Shop.orderMessage = function () {
     const items = window.Shop.cartItems();
-    const lines = items.map((it) => `${it.product.name}${it.volume ? " (" + it.volume + ")" : ""} — ${it.qty} шт. — ${window.Shop.format(it.product.price * it.qty)}`);
+    const lines = items.map((it) => `${it.product.name}${it.volume ? " (" + it.volume + ")" : ""} — ${it.qty} шт. — ${it.product.price == null ? "Цена уточняется" : window.Shop.format(it.product.price * it.qty)}`);
     const total = window.Shop.cartTotal();
     return `Здравствуйте! Заказ на сайте ${window.SITE.name}:\n${lines.join("\n")}\nИтого: ${window.Shop.format(total)}`;
   };

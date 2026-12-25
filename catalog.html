@@ -77,7 +77,7 @@
             <a class="pc-name" href="product.html?id=${p.id}">${p.name}</a>
             <span class="pc-cat">${(cats.find((c) => c.slug === p.category) || {}).name || ""}</span>
             ${p.volumes.length ? `<span class="pc-vols">Дозировки: ${p.volumes.slice(0, 5).join(", ")}${p.volumes.length > 5 ? "…" : ""}</span>` : ""}
-            <div class="pc-price">${window.Shop.format(p.price)}</div>
+            <div class="pc-price">${p.price == null ? "Цена уточняется" : window.Shop.format(p.price)}</div>
             <span class="stock ${p.stock === "in" ? "stock-in" : "stock-out"}">${p.stock === "in" ? "В наличии" : "Под заказ"}</span>
             <div class="pc-actions">
               <button class="btn btn-primary" onclick="window.Shop.addToCart('${p.id}','',1);window.Shop.toast('Добавлено в корзину')">В корзину</button>

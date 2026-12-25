@@ -4,6 +4,22 @@
   const $$ = selector => [...document.querySelectorAll(selector)];
   const html = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
+  const hasPrice = product => typeof product.price === 'number' && Number.isFinite(product.price);
+  const priceText = product => hasPrice(product) ? money(product.price) : 'Цена уточняется';
+  const plural = (n, one, few, many) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; };
+  const store = document.body.dataset.store === '1';
+  /* HPLC purity: exact COA/verified CSV value from product.skus when present, else declared "> 99 %" spec. */
+  const skuFor = (product, volume) => (product.skus || []).find(sku => sku.volume === volume) || null;
+  const hplcSummary = product => {
+    const groups = [];
+    (product.skus || []).forEach(sku => {
+      const group = groups.find(g => g.hplc === sku.hplc);
+      if (group) group.masses.push(sku.mass); else groups.push({hplc:sku.hplc, masses:[sku.mass]});
+    });
+    return groups.length
+      ? 'Чистота по ВЭЖХ: ' + groups.map(g => `${g.hplc} (${g.masses.join(', ')})`).join(' · ')
+      : 'Чистота по ВЭЖХ: > 99 %';
+  };
   const volumeText = value => String(value).replace(/(\d)(мг|мл)/g, '$1 $2').replace(/\//g, ' / ');
   const normalize = value => String(value).toLocaleLowerCase('ru').replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]/gu, '');
   const source = window.CATALOG;
@@ -13,13 +29,13 @@
     $('#results').textContent = 'Каталог недоступен';
     return;
   }
-  const stockText = {in:'В наличии', low:'Осталось немного', out:'Нет в наличии'};
+  const stockText = {in:'В наличии', low:'Осталось немного', out:'Под заказ'};
   const categoryName = slug => copy.categories[slug] || source.categories.find(item => item.slug === slug)?.name || slug;
   const displayName = name => name.replace(/^КАПСУЛЫ\s/, 'Капсулы ').replace(/^СПРЕЙ\s/, 'Спрей ').replace(/\s*\(Косметическое сырье\)/i, '');
   const products = source.products.map((product, index) => ({
     ...product, index, displayName:displayName(product.name),
     summary:copy.summaries[product.id] || 'Характеристики и назначение уточняются по документации позиции.',
-    search:normalize([product.name, product.id, categoryName(product.category), source.categories.find(c => c.slug === product.category)?.name, copy.summaries[product.id], copy.aliases[product.id]].join(' '))
+    search:normalize([product.name, product.id, categoryName(product.category), source.categories.find(c => c.slug === product.category)?.name, copy.summaries[product.id], copy.aliases[product.id], ...(product.skus || []).map(sku => sku.label)].join(' '))
   }));
   const variants = [
     {id:0, name:'Основной', label:'01 — Основной', title:'Внимание к деталям.\nЯсность в выборе.', sub:'Пептиды, косметические компоненты и исследовательские соединения. Всё важное о каждой позиции — в одном каталоге.'},
@@ -43,7 +59,8 @@
   function visibleProducts() {
     const query = normalize(state.q);
     const filtered = products.filter(p => (state.category === 'all' || p.category === state.category) && (!state.stock || ['in','low'].includes(p.stock)) && (!query || p.search.includes(query)));
-    const compares = {pop:(a,b) => a.index-b.index, asc:(a,b) => a.price-b.price, desc:(a,b) => b.price-a.price, name:(a,b) => a.displayName.localeCompare(b.displayName,'ru')};
+    const byPrice = direction => (a,b) => hasPrice(a) !== hasPrice(b) ? (hasPrice(a) ? -1 : 1) : hasPrice(a) ? direction * (a.price - b.price) : a.index - b.index;
+    const compares = {pop:(a,b) => a.index-b.index, asc:byPrice(1), desc:byPrice(-1), name:(a,b) => a.displayName.localeCompare(b.displayName,'ru')};
     return [...filtered].sort(compares[state.sort] || compares.pop);
   }
   function renderCategories() {
@@ -59,10 +76,14 @@
     return shown.map(v => `<span class="volume">${html(volumeText(v))}</span>`).join('') + (product.volumes.length > 2 ? `<span class="volume">+${product.volumes.length - 2}</span>` : '') + (!shown.length ? '<span class="volume">Фасовка уточняется</span>' : '');
   }
   function cardHTML(product, index) {
-    const priceNote = product.volumes.length > 1 ? 'базовая фасовка' : 'цена каталога';
-    return `<article class="card" data-product="${html(product.id)}" data-price="${product.price}" data-stock="${html(product.stock)}">
+    const priceNote = !hasPrice(product) ? 'у менеджера' : product.volumes.length > 1 ? 'базовая фасовка' : 'цена каталога';
+    const hplc = hplcSummary(product);
+    const pageURL = `product.html?id=${encodeURIComponent(product.id)}`;
+    const nameControl = store ? `<a class="name-button" href="${html(pageURL)}">${html(product.displayName)}</a>` : `<button class="name-button" data-open="${html(product.id)}">${html(product.displayName)}</button>`;
+    const detailsControl = store ? `<a class="details-button" href="${html(pageURL)}">Подробнее</a>` : `<button class="details-button" data-open="${html(product.id)}">Подробнее</button>`;
+    return `<article class="card" data-product="${html(product.id)}" data-price="${hasPrice(product) ? product.price : ''}" data-stock="${html(product.stock)}">
       <button class="product-photo" data-open="${html(product.id)}" aria-label="Открыть ${html(product.displayName)}"><span class="photo-number" aria-hidden="true">${String(product.index + 1).padStart(2,'0')}</span><img src="${html(product.image)}" alt="${html(product.name)} — фото PepStore.lab" width="400" height="400" loading="${index < 3 ? 'eager' : 'lazy'}" decoding="async"></button>
-      <div class="card-info"><span class="card-category">${html(categoryName(product.category))}</span><h3><button class="name-button" data-open="${html(product.id)}">${html(product.displayName)}</button></h3><p class="card-description">${html(product.summary)}</p><div class="volumes">${volumesHTML(product)}</div><span class="stock ${html(product.stock)}">${html(stockText[product.stock] || 'Наличие уточняется')}</span><div class="card-footer"><span class="price">${money(product.price)}<small>${priceNote}</small></span><button class="details-button" data-open="${html(product.id)}">Подробнее</button></div></div></article>`;
+      <div class="card-info"><span class="card-category">${html(categoryName(product.category))}</span><h3>${nameControl}</h3><p class="card-description">${html(product.summary)}</p><div class="volumes">${volumesHTML(product)}</div>${hplc ? `<p class="hplc">${html(hplc)}</p>` : ''}<span class="stock ${html(product.stock)}">${html(stockText[product.stock] || 'Наличие уточняется')}</span><div class="card-footer"><span class="price${hasPrice(product) ? '' : ' price-pending'}">${html(priceText(product))}<small>${priceNote}</small></span>${detailsControl}</div></div></article>`;
   }
   function render() {
     const list = visibleProducts();
@@ -79,11 +100,11 @@
     if (!variant) return;
     state = {...state, variant:id};
     document.body.dataset.v = String(id);
-    $('#variant').value = String(id);
+    if ($('#variant')) $('#variant').value = String(id);
     $('#heroTitle').innerHTML = variant.title.split('\n').map(html).join('<br>');
     $('#heroSub').textContent = variant.sub;
-    document.title = `PepStore.lab — ${variant.label}, концепция 5`;
-    if (updateURL) {
+    document.title = store ? 'PepStore.lab — исследовательские пептиды' : `PepStore.lab — ${variant.label}, концепция 5`;
+    if (updateURL && $('#variant')) {
       const url = new URL(location.href);
       url.searchParams.set('variant', id);
       try { history.replaceState(null, '', url); } catch { /* Some file viewers restrict history. */ }
@@ -98,7 +119,8 @@
     const product = products.find(p => p.id === id);
     if (!product) return;
     selected = {id, volume:product.volumes[0] || ''};
-    $('#mImg').src = product.image; $('#mImg').alt = product.name;
+    $('#mImg').alt = product.name;
+    if ($('#mPage')) $('#mPage').href = `product.html?id=${encodeURIComponent(product.id)}`;
     $('#mCat').textContent = categoryName(product.category);
     $('#mName').textContent = product.displayName;
     $('#mStock').className = `stock ${product.stock}`;
@@ -106,17 +128,33 @@
     $('#mDesc').textContent = product.summary;
     $('#mVols').innerHTML = product.volumes.length ? product.volumes.map((v,i) => `<button class="volume-option" data-volume="${html(v)}" aria-pressed="${i === 0}">${html(volumeText(v))}</button>`).join('') : '<span class="small-note">Фасовка в каталоге не указана.</span>';
     $('#mVolumeNote').textContent = product.volumes.length > 1 ? 'В каталоге указана одна базовая цена. Стоимость остальных фасовок нужно уточнить.' : 'Количество вещества или объём указаны так, как в каталоге.';
-    const terms = Object.entries(copy.glossary).filter(([term]) => `${product.summary} ${categoryName(product.category)}`.toLocaleLowerCase('ru').includes(term.toLocaleLowerCase('ru')));
+    const terms = Object.entries(copy.glossary).filter(([term]) => `${product.summary} ${categoryName(product.category)} ${hplcSummary(product)}`.toLocaleLowerCase('ru').includes(term.toLocaleLowerCase('ru')));
     $('#mNote').textContent = terms.map(([term, meaning]) => `${term} ${meaning}`).join(' ') || 'Характеристики уточняются по документации позиции.';
     renderSelection(product);
     $('#modal').showModal();
   }
   function renderSelection(product) {
-    const base = !product.volumes.length || selected.volume === product.volumes[0];
+    const base = (!product.volumes.length || selected.volume === product.volumes[0]) && hasPrice(product);
     const available = ['in','low'].includes(product.stock);
+    const sku = skuFor(product, selected.volume);
+    $('#mImg').src = sku?.image || product.image;
     $('#mPrice').textContent = base ? money(product.price) : 'Цена уточняется';
-    $('#mAdd').disabled = !available || !base || !selected.volume;
-    $('#mAdd').textContent = !available ? 'Нет в наличии' : !base ? 'Цена уточняется' : !selected.volume ? 'Фасовка уточняется' : 'В корзину';
+    if ($('#mHplc')) {
+      $('#mHplc').hidden = false;
+      $('#mHplc').textContent = sku ? `Чистота по ВЭЖХ: ${sku.hplc}` : 'Чистота по ВЭЖХ: > 99 %';
+    }
+    if ($('#mLabel')) {
+      $('#mLabel').hidden = false;
+      $('#mLabel').textContent = sku
+        ? `Этикетка: ${sku.label} ${sku.mass} / ${sku.vial}. Основание: ${sku.basis.toLocaleLowerCase('ru')}.`
+        : 'Основание: заявленная спецификация > 99 % (протокол ВЭЖХ не приложен).';
+    }
+    if ($('#mPage')) $('#mPage').href = `product.html?id=${encodeURIComponent(product.id)}${selected.volume ? '&v=' + encodeURIComponent(selected.volume) : ''}`;
+    if ($('#mBuyer')) $('#mBuyer').href = `buyer.html?drug=${encodeURIComponent(product.name)}`;
+    if ($('#mAdd')) {
+      $('#mAdd').disabled = !available || !base || !selected.volume;
+      $('#mAdd').textContent = !available ? 'Под заказ' : !base ? 'Цена уточняется' : !selected.volume ? 'Фасовка уточняется' : 'В корзину';
+    }
     $$('#mVols button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.volume === selected.volume)));
   }
   function saveCart() {
@@ -133,6 +171,10 @@
     const activeQuantity = document.activeElement?.closest('#cartItems [data-quantity]');
     const restoreKey = activeQuantity?.dataset.key;
     const restoreDirection = activeQuantity?.dataset.quantity;
+    if (store) {
+      if ($('#cartCount')) $('#cartCount').textContent = window.Shop?.cartCount?.() ?? 0;
+      return;
+    }
     const total = cart.reduce((sum,item) => sum + products.find(p => p.id === item.id).price * item.qty, 0);
     $('#cartCount').textContent = cart.reduce((sum,item) => sum + item.qty, 0);
     $('#cartTotal').textContent = money(total);
@@ -153,7 +195,7 @@
     } catch { cart = []; }
   }
   function toast(message) {
-    if ($('#drawer').open) {
+    if ($('#drawer')?.open) {
       $('#cartStatus').textContent = message;
       $('#cartStatus').hidden = false;
       clearTimeout(toastTimer);
@@ -175,11 +217,13 @@
   }
   function closeMenu() { $('#primaryNav').classList.remove('expanded'); $('#menuOpen').setAttribute('aria-expanded', 'false'); }
   function searchShortcut() {
-    if ($('#modal').open || $('#drawer').open) return;
+    if ($('#modal').open || $('#drawer')?.open) return;
     $('#q').scrollIntoView({block:'center', behavior:'instant'}); $('#q').focus();
   }
-  $('#variant').innerHTML = variants.map(v => `<option value="${v.id}">${v.label}</option>`).join('');
-  $('#variant').addEventListener('change', event => setVariant(Number(event.target.value)));
+  if ($('#variant')) {
+    $('#variant').innerHTML = variants.map(v => `<option value="${v.id}">${v.label}</option>`).join('');
+    $('#variant').addEventListener('change', event => setVariant(Number(event.target.value)));
+  }
   $('#q').addEventListener('input', event => { state = {...state, q:event.target.value}; render(); });
   $('#sort').addEventListener('change', event => { state = {...state, sort:event.target.value}; render(); });
   $('#inStock').addEventListener('change', event => { state = {...state, stock:event.target.checked}; render(); });
@@ -197,18 +241,20 @@
     const button = event.target.closest('[data-volume]'); if (!button || !selected) return;
     selected = {...selected, volume:button.dataset.volume}; renderSelection(products.find(p => p.id === selected.id));
   });
-  $('#mAdd').addEventListener('click', addToCart);
+  $('#mAdd')?.addEventListener('click', addToCart);
   $('#mClose').onclick = $('#mClose2').onclick = () => $('#modal').close();
-  $('#cartOpen').onclick = () => { $('#toast').classList.remove('visible'); $('#drawer').showModal(); };
-  $('#cartClose').onclick = () => $('#drawer').close();
-  $('#drawer').addEventListener('close', () => { clearTimeout(toastTimer); $('#cartStatus').hidden = true; });
-  $('#cartItems').addEventListener('click', event => {
-    if (event.target.closest('#cartBrowse')) { $('#drawer').close(); searchShortcut(); return; }
-    const button = event.target.closest('[data-quantity]'); if (!button) return;
-    cart = cart.map(item => item.key === button.dataset.key ? {...item, qty:Math.min(99,item.qty + Number(button.dataset.quantity))} : item).filter(item => item.qty > 0);
-    saveCart(); renderCart();
-  });
-  $('#checkout').onclick = () => toast('Это макет. Заявка не отправляется.');
+  if ($('#drawer')) {
+    $('#cartOpen').onclick = () => { $('#toast').classList.remove('visible'); $('#drawer').showModal(); };
+    $('#cartClose').onclick = () => $('#drawer').close();
+    $('#drawer').addEventListener('close', () => { clearTimeout(toastTimer); $('#cartStatus').hidden = true; });
+    $('#cartItems').addEventListener('click', event => {
+      if (event.target.closest('#cartBrowse')) { $('#drawer').close(); searchShortcut(); return; }
+      const button = event.target.closest('[data-quantity]'); if (!button) return;
+      cart = cart.map(item => item.key === button.dataset.key ? {...item, qty:Math.min(99,item.qty + Number(button.dataset.quantity))} : item).filter(item => item.qty > 0);
+      saveCart(); renderCart();
+    });
+    $('#checkout').onclick = () => toast('Это макет. Заявка не отправляется.');
+  }
   ['#resetBtn','#clearFilters'].forEach(selector => { $(selector).onclick = resetFilters; });
   $('#searchShortcut').onclick = searchShortcut;
   $('#menuOpen').onclick = () => { const open = $('#primaryNav').classList.toggle('expanded'); $('#menuOpen').setAttribute('aria-expanded', String(open)); };
@@ -225,13 +271,13 @@
     if (event.key === 'Escape') closeMenu();
     if (event.key === '/' && !event.ctrlKey && !event.metaKey && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) { event.preventDefault(); searchShortcut(); }
   });
-  ['#modal','#drawer'].forEach(selector => $(selector).addEventListener('click', event => {
+  ['#modal','#drawer'].filter(selector => $(selector)).forEach(selector => $(selector).addEventListener('click', event => {
     if (event.target !== $(selector)) return;
     const rect = $(selector).getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) $(selector).close();
   }));
   $('#glossList').innerHTML = Object.entries(copy.glossary).map(([term,meaning]) => `<div><dt>${html(term)}</dt><dd>${html(meaning)}</dd></div>`).join('');
-  $('#productCount').textContent = `${products.length} позиция`;
+  $('#productCount').textContent = `${products.length} ${plural(products.length, 'позиция', 'позиции', 'позиций')}`;
   const queryVariant = new URL(location.href).searchParams.get('variant');
   const defaultVariant = Number(document.body.dataset.defaultVariant || 0);
   setVariant(queryVariant !== null && /^\d+$/.test(queryVariant) && variants.some(v => v.id === Number(queryVariant)) ? Number(queryVariant) : defaultVariant, false);
